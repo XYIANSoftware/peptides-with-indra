@@ -6,7 +6,7 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useState,
+  useSyncExternalStore,
 } from 'react';
 import {
   DEFAULT_THEME_ID,
@@ -38,23 +38,46 @@ function readStoredTheme(): ThemeId {
   return DEFAULT_THEME_ID;
 }
 
+// Module-level theme store read through useSyncExternalStore. The server and
+// the hydration render use DEFAULT_THEME_ID (matching the server HTML, so no
+// hydration mismatch); React then re-renders with the stored theme on the
+// client. `data-theme` itself is already set before paint by the
+// beforeInteractive script in app/theme-script.ts.
+let currentTheme: ThemeId | null = null;
+const listeners = new Set<() => void>();
+
+function subscribe(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+function getSnapshot(): ThemeId {
+  if (currentTheme === null) currentTheme = readStoredTheme();
+  return currentTheme;
+}
+
+function getServerSnapshot(): ThemeId {
+  return DEFAULT_THEME_ID;
+}
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<ThemeId>(DEFAULT_THEME_ID);
+  const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   useEffect(() => {
-    const stored = readStoredTheme();
-    setThemeState(stored);
-    document.documentElement.setAttribute('data-theme', stored);
+    document.documentElement.setAttribute('data-theme', getSnapshot());
   }, []);
 
   const setTheme = useCallback((id: ThemeId) => {
-    setThemeState(id);
+    currentTheme = id;
     document.documentElement.setAttribute('data-theme', id);
     try {
       localStorage.setItem(THEME_STORAGE_KEY, id);
     } catch {
       // ignore
     }
+    listeners.forEach((listener) => listener());
   }, []);
 
   const cycleTheme = useCallback(() => {
