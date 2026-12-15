@@ -52,6 +52,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 
+- **Lint**: `npm run lint` passes. `ThemeProvider` reads the theme through `useSyncExternalStore` instead of calling `setState` in a mount effect (same behaviour: default theme on the server/hydration render, stored theme right after; `data-theme` still set pre-paint by the init script). Removed unused `Card` import (products page) and unused `DISCLAIMER` constant (the rendered disclaimer on product pages is unchanged).
 - PrimeReact setup: PrimeReactProvider now receives explicit `value` with `ripple: true` and `locale: 'en'`. Provider order documented (ThemeProvider → PrimeReactProvider). Layout CSS load order commented (theme → primeicons → primeflex).
 
 ## [0.2.0] - 2026-02-16

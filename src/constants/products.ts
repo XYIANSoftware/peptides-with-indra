@@ -11,8 +11,6 @@ export type ProductCategory = (typeof PRODUCT_CATEGORIES)[number];
 
 const SHIPPING_STANDARD =
   'We ship within 1–2 business days. Domestic orders typically arrive in 3–5 business days. Packaging is discreet. Refrigerate upon receipt if required. Temperature-sensitive items are packed accordingly.';
-const DISCLAIMER =
-  'The information provided is for educational purposes only and is not intended to diagnose, treat, cure, or prevent any disease. Results may vary based on personal factors and adherence to protocol.';
 
 export const PRODUCTS: Product[] = [
   // —— Anti-Aging / Hormone & Cellular Regeneration ——
