@@ -11,7 +11,7 @@ Marketing and product site for Goddess Wellness: science-backed peptides with cl
 ## Getting started
 
 1. **Node**  
-   Use Node 22 LTS (see `.nvmrc`). With nvm: `nvm use`.
+   Use Node 26 LTS (see `.nvmrc`; `engines.node` requires >=24). With nvm: `nvm use`.
 
 2. **Install and run**
 
