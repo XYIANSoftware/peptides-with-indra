@@ -17,6 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+- **CI and Dependabot**: `.github/workflows/ci.yml` runs `npm ci`, lint, `tsc --noEmit` and build on the Node version from `.nvmrc` for every pull request and pushes to `main`. `.github/dependabot.yml`: weekly grouped npm minor/patch updates and GitHub Actions updates; PrimeReact, PrimeIcons and TypeScript majors ignored.
 - **Product spec tag dialogs**: Tags (Recovery, Research-backed, 5 mg, Mobility, Longevity, Cellular, 10 mg) are clickable with subtle hover and active styles; click/tap opens a dialog with short, factual copy. Same look as before so they don’t scream “clickable.”
 - **Reusable `TagInfoDialog`**: Props `visible`, `onHide`, `title`, `description`; used for tag info. Exported from `@/components/ui`.
 - **`ProductTag` component**: Renders a tag by `label`; if dialog info exists (from constants), tag is a button that opens `TagInfoDialog`; otherwise renders a plain PrimeReact Tag. Used in ProductCard and product detail page.
