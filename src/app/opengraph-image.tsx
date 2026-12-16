@@ -1,3 +1,5 @@
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
 import { SITE_DESCRIPTION, SITE_TITLE } from '@/constants';
 
@@ -5,7 +7,10 @@ export const alt = `${SITE_TITLE} – Quality peptides, clear information`;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-export default function Image() {
+export default async function Image() {
+  // Pinned explicitly: next/og's built-in default face changed between Next versions.
+  const notoSans = await readFile(join(process.cwd(), 'src/app/fonts/NotoSans-Regular.ttf'));
+
   return new ImageResponse(
     (
       <div
@@ -17,7 +22,7 @@ export default function Image() {
           alignItems: 'center',
           justifyContent: 'center',
           background: 'linear-gradient(135deg, #0c0020 0%, #1a0a2e 50%, #2a1f4e 100%)',
-          fontFamily: 'system-ui, -apple-system, sans-serif',
+          fontFamily: '"Noto Sans"',
         }}
       >
         <div
@@ -54,6 +59,6 @@ export default function Image() {
         </div>
       </div>
     ),
-    { ...size }
+    { ...size, fonts: [{ name: 'Noto Sans', data: notoSans, weight: 400, style: 'normal' }] }
   );
 }
